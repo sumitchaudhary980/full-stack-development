@@ -1,0 +1,21 @@
+CREATE TABLE IF NOT EXISTS Products (
+    ProductID INT AUTO_INCREMENT PRIMARY KEY,
+    ProductName VARCHAR(100) NOT NULL,
+    Price DECIMAL(10, 2) NOT NULL,
+    ProductImage VARCHAR(255) NULL
+);
+
+INSERT INTO Products (ProductName, Price)
+SELECT * FROM (
+    SELECT 'Wireless Mouse', 850.00 UNION ALL SELECT 'USB-C Cable', 350.00
+    UNION ALL SELECT 'Notebook', 120.00 UNION ALL SELECT 'Water Bottle', 450.00
+    UNION ALL SELECT 'Desk Lamp', 1200.00 UNION ALL SELECT 'Mechanical Keyboard', 4500.00
+    UNION ALL SELECT 'Laptop Stand', 1800.00 UNION ALL SELECT 'Coffee Mug', 300.00
+) AS sample
+WHERE NOT EXISTS (SELECT 1 FROM Products);
+
+CREATE TABLE IF NOT EXISTS users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL
+);

@@ -1,0 +1,10 @@
+<?php $_shouldextend[1]=1; ?>
+ 
+<?php $this->startSection('title', 'About Us'); ?>
+ 
+<?php $this->startSection('content'); ?>
+<h2>About Us</h2>
+<p>We sell good things at fair prices.</p>
+<?php $this->stopSection(); ?>
+
+<?php if (isset($_shouldextend[1])) { echo $this->runChild('layout'); } ?>
